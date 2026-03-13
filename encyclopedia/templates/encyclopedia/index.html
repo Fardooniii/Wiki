@@ -1,0 +1,25 @@
+{% extends "encyclopedia/layout.html" %}
+
+{% block title %}Wiki{% endblock %}
+
+{% block body %}
+    {% if entry_title %}
+        <h2>{{ entry_title }}</h2>
+        <div>{{ entry_content|safe }}</div>
+        <a href="{% url 'edit' entry_title %}">Edit Page</a>
+    {% elif search_results %}
+        <h3>Search results for "{{ query }}":</h3>
+        <ul>
+        {% for result in search_results %}
+            <li><a href="{% url 'entry' result %}">{{ result }}</a></li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <h2>All Pages</h2>
+        <ul>
+        {% for entry in entries %}
+            <li><a href="{% url 'entry' entry %}">{{ entry }}</a></li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+{% endblock %}
